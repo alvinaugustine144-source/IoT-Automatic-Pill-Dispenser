@@ -1,21 +1,44 @@
-# IoT Automatic Pill Dispenser (ESP32)
+IoT-Based Automatic Pill Dispenser (ESP32)
+🩺 Project Overview
+A smart healthcare solution designed to automate medication schedules for elderly patients. This system synchronizes with a Firebase Realtime Database to dispense specific pills at scheduled intervals (Morning, Afternoon, Night). It features a robust hardware-software integration that ensures patient safety through sensor verification and automated missed-dose sorting.
 
-## 📋 Project Overview
-A smart healthcare solution for elderly care that automates medication schedules using an ESP32 and Firebase. 
+🚀 Key Features
+Real-time Scheduling: Synchronizes with Firebase to trigger medicine slots exactly as scheduled by the user/caregiver.
 
-## ⚙️ Features
-- **Real-time Scheduling**: Syncs with Firebase for Morning, Afternoon, and Night doses.
-- **Hardware Logic**: Controls 5 gear motors via L298N drivers.
-- **Safety Sensors**: Piezo sensor for drop detection and Ultrasonic sensor for hand detection.
-- **Waste Sorting**: Servo motor sorts missed pills into specific bins (0°, 60°, 120°).
+Multi-Sensor Verification:
 
-## 🛠️ Components
-- ESP32 DevKit V1
-- DS3231 RTC Module
-- 3x L298N Motor Drivers
-- 5x 100 RPM Gear Motors
-- HC-SR04 Ultrasonic Sensor
-- MB102 Breadboard Module
-- 5v Buzzer
-- 3x 1000 MF capacitor
-- 1x Piezo Electric Vibration sensor 
+Piezoelectric Sensor: Detects the vibration of a pill falling onto the slope to confirm dispensing.
+
+Ultrasonic Sensor: Detects a hand within a 7-8cm range to confirm the patient has physically taken the medicine.
+
+Automated Waste Management: If a dose is missed, a Servo motor rotates to a specific angle (0°, 60°, or 120°) based on the time category to sort the pill into a "Missed" bin.
+
+Dual-Stage Alarms: A buzzer sounds at the 10-second and 20-second marks if the ultrasonic sensor does not detect the user.
+
+🛠️ Hardware Stack
+Microcontroller: ESP32 DevKit V1.
+
+Motor Drivers: 3x L298N Drivers.
+
+Actuators: 5x 100 RPM Gear Motors + 1x MG995/SG90 Servo.
+
+Sensors: HC-SR04 Ultrasonic, Piezo vibration sensor.
+
+Clock: DS3231 RTC Module for offline time persistence.
+
+💻 Software Implementation
+The system is programmed in C++ (Arduino framework) and utilizes the following libraries:
+
+
+FirebaseESP32: To manage real-time communication with the database.
+
+WiFiManager: To allow users to configure WiFi settings via a mobile hotspot portal.
+
+RTClib: To interface with the DS3231 module.
+
+🔧 How to Use
+Connect the ESP32 to power; the WiFiManager will open a portal named Pill-Dispenser-Setup if no WiFi is saved.
+
+Set the medication schedule in the Firebase Web App.
+
+The system will automatically dispense pills at the set time and update the status to TAKEN or MISSED in the database.
