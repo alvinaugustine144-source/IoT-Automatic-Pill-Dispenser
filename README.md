@@ -1,8 +1,12 @@
-IoT-Based Automatic Pill Dispenser (ESP32)
-🩺 Project Overview
+![Platform](https://img.shields.io/badge/Platform-ESP32-blue)
+![Database](https://img.shields.io/badge/Database-Firebase-orange)
+![Language](https://img.shields.io/badge/Language-C++-green)
+![Status](https://img.shields.io/badge/Status-Completed-brightgreen)
+#IoT-Based Automatic Pill Dispenser (ESP32)
+## 🩺 Project Overview
 A smart healthcare solution designed to automate medication schedules for elderly patients. This system synchronizes with a Firebase Realtime Database to dispense specific pills at scheduled intervals (Morning, Afternoon, Night). It features a robust hardware-software integration that ensures patient safety through sensor verification and automated missed-dose sorting.
 
-🚀 Key Features
+## 🚀 Key Features
 Real-time Scheduling: Synchronizes with Firebase to trigger medicine slots exactly as scheduled by the user/caregiver.
 
 Multi-Sensor Verification:
@@ -15,7 +19,7 @@ Automated Waste Management: If a dose is missed, a Servo motor rotates to a spec
 
 Dual-Stage Alarms: A buzzer sounds at the 10-second and 20-second marks if the ultrasonic sensor does not detect the user.
 
-🛠️ Hardware Stack
+## 🛠️ Hardware Stack
 Microcontroller: ESP32 DevKit V1.
 
 Motor Drivers: 3x L298N Drivers.
@@ -26,7 +30,7 @@ Sensors: HC-SR04 Ultrasonic, Piezo vibration sensor.
 
 Clock: DS3231 RTC Module for offline time persistence.
 
-💻 Software Implementation
+## 💻 Software Implementation
 The system is programmed in C++ (Arduino framework) and utilizes the following libraries:
 
 
