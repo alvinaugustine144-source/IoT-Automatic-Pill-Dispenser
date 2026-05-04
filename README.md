@@ -2,6 +2,7 @@
 ![Database](https://img.shields.io/badge/Database-Firebase-orange)
 ![Language](https://img.shields.io/badge/Language-C++-green)
 ![Status](https://img.shields.io/badge/Status-Completed-brightgreen)
+
 #IoT-Based Automatic Pill Dispenser (ESP32)
 ## 🩺 Project Overview
 A smart healthcare solution designed to automate medication schedules for elderly patients. This system synchronizes with a Firebase Realtime Database to dispense specific pills at scheduled intervals (Morning, Afternoon, Night). It features a robust hardware-software integration that ensures patient safety through sensor verification and automated missed-dose sorting.
